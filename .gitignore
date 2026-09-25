@@ -1,0 +1,55 @@
+# --- Secrets: never commit real credentials ---
+# .env holds real API keys/tokens/connection strings (see scripts/.env).
+# .env.example is intentionally NOT ignored - it only has placeholder
+# values and documents which vars are needed.
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# --- Python (scripts/) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime-generated log, not source - grows over time, no value in history
+scripts/inventory_updates.log
+
+# --- Node.js / Next.js (web/) ---
+# web/ has its own .gitignore for anything Next.js-specific; these are
+# repeated at the root as a backstop in case a tool only reads the root file.
+node_modules/
+.next/
+out/
+build/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Val Town local mirror (valtown_slack_val/) ---
+# No build artifacts here today (plain .ts/.tsx files deployed as-is to
+# Val Town), but reserved in case that changes.
+valtown_slack_val/node_modules/
+valtown_slack_val/.deno/
+
+# --- Claude Code local session state ---
+# Machine/session-specific, not project source.
+.claude/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
