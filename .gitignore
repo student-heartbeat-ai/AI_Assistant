@@ -45,7 +45,9 @@ valtown_slack_val/.deno/
 
 # --- Claude Code local session state ---
 # Machine/session-specific, not project source.
-.claude/
+.claude/*
+# Project skills are shared; everything else in .claude stays local.
+!.claude/skills/
 
 # --- Editor / OS ---
 .vscode/
@@ -53,3 +55,6 @@ valtown_slack_val/.deno/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Design backups made by the enhance-website skill
+.backup/

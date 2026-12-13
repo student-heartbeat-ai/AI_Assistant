@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template gallery</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@500;700&family=Source+Sans+3:wght@400;600&family=Sora:wght@500;700&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&family=Nunito:wght@400;800&display=swap">
+<style>
+  body { margin: 0; padding: 24px 16px; background: #e9e9ec; color: #1b1b1f; font-family: system-ui, sans-serif; }
+  main { max-width: 1100px; margin: auto; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  figure { margin: 0; }
+  figcaption { padding: 10px 2px; font-size: 14px; line-height: 1.5; }
+  .page { display: flex; flex-direction: column; gap: 14px; height: 400px; overflow: hidden; padding: 16px; border-radius: 10px;
+          background: var(--bg); color: var(--ink); font: 13px/1.5 var(--body); box-shadow: 0 4px 18px #0002; }
+  .nav { display: flex; justify-content: space-between; font-weight: 600; }
+  .nav span:last-child { color: var(--muted); font-weight: 400; }
+  h3 { margin: 0 0 8px; font: 700 27px/1.15 var(--head); }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .btn { display: inline-block; padding: 8px 16px; border-radius: var(--radius); background: var(--accent); color: var(--on); font-weight: 600; }
+  .art { min-height: 90px; border-radius: var(--radius); background: var(--art); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { padding: 10px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .center .hero { text-align: center; }
+  .split .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+  .cover .hero { padding: 40px 16px; border-radius: var(--radius); background: var(--art); }
+  .cover .hero h3, .cover .hero p { color: #fff; }
+  .list .cards { grid-template-columns: 1fr; gap: 0; }
+  .list .card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 0; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pick a template</h1>
+  <p>Reply in the chat with a number. You can mix them, for example "3 with the colors of 5".</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- The template definitions. The choose-template and new-website skills read this block. -->
+<script id="templates" type="application/json">
+[
+  {"id":1,"name":"Clean Minimal","layout":"center","goodFor":"consultants, services, professionals",
+   "head":"Inter","body":"Inter","radius":"8px","bg":"#ffffff","ink":"#111318","muted":"#5d6470","accent":"#1f4fd8","on":"#ffffff","card":"#f6f7f9","line":"#e6e8ec","art":"#eef1f6",
+   "style":"Lots of white space, centered hero, thin borders, one accent color, no decoration."},
+  {"id":2,"name":"Bold Startup","layout":"split","goodFor":"products, SaaS, apps",
+   "head":"Space Grotesk","body":"Inter","radius":"999px","bg":"#fff7ed","ink":"#1a1033","muted":"#5b4e75","accent":"#6d28d9","on":"#ffffff","card":"#ffffff","line":"#eadcf8","art":"linear-gradient(135deg,#f97316,#db2777,#6d28d9)",
+   "style":"Split hero with gradient artwork, oversized headings, pill buttons, lively color blocks."},
+  {"id":3,"name":"Warm Editorial","layout":"split","goodFor":"food, craft, wellness, studios",
+   "head":"Fraunces","body":"Source Sans 3","radius":"4px","bg":"#f7f1e6","ink":"#2b2419","muted":"#6f6453","accent":"#9a4a1f","on":"#fff8ee","card":"#fffaf0","line":"#e2d6c0","art":"linear-gradient(160deg,#c98d55,#6b4a2b)",
+   "style":"Serif headings, cream paper tones, magazine-like asymmetry, large imagery."},
+  {"id":4,"name":"Dark Tech","layout":"center","goodFor":"developer tools, AI, security",
+   "head":"Sora","body":"Inter","radius":"10px","bg":"#0b0f17","ink":"#e8edf6","muted":"#93a0b8","accent":"#34d399","on":"#05210f","card":"#121826","line":"#232c40","art":"radial-gradient(circle at 50% 0,#14532d,#0b0f17 70%)",
+   "style":"Dark background, glowing accent, grid cards with hairline borders, soft radial light."},
+  {"id":5,"name":"Elegant Showcase","layout":"cover","goodFor":"portfolios, photography, hospitality, salons",
+   "head":"Playfair Display","body":"Lato","radius":"0px","bg":"#fbfaf8","ink":"#1c1b19","muted":"#75716a","accent":"#8c7444","on":"#ffffff","card":"#ffffff","line":"#e4e0d8","art":"linear-gradient(135deg,#1f2a2e,#56645f)",
+   "style":"Full-width cover hero, square edges, refined serif, restrained gold accent, gallery sections."},
+  {"id":6,"name":"Friendly Local","layout":"list","goodFor":"shops, restaurants, clinics, trades",
+   "head":"Nunito","body":"Nunito","radius":"16px","bg":"#f1faf6","ink":"#10302a","muted":"#4d6b63","accent":"#0f766e","on":"#ffffff","card":"#ffffff","line":"#cfe6de","art":"#bfe8da",
+   "style":"Rounded and approachable, price or menu list, hours and location prominent, big tap targets."}
+]
+</script>
+<script>
+  const list = JSON.parse(document.getElementById("templates").textContent);
+  document.getElementById("grid").innerHTML = list.map(t => {
+    const vars = `--bg:${t.bg};--ink:${t.ink};--muted:${t.muted};--accent:${t.accent};--on:${t.on};--card:${t.card};--line:${t.line};--art:${t.art};--radius:${t.radius};--head:'${t.head}';--body:'${t.body}'`;
+    const art = t.layout === "cover" || t.layout === "list" ? "" : `<div class="art"></div>`;
+    const items = ["One", "Two", "Three"].map((n, i) => `<div class="card"><b>Service ${n}</b>${t.layout === "list" ? `<span>$${(i + 1) * 10}</span>` : ""}</div>`).join("");
+    return `<figure>
+      <div class="page ${t.layout}" style="${vars.replace(/"/g, "&quot;")}">
+        <div class="nav"><span>Your Brand</span><span>About · Contact</span></div>
+        <div class="hero"><div><h3>A headline that says what you do</h3><p>One sentence on why it matters.</p><span class="btn">Get started</span></div>${art}</div>
+        <div class="cards">${items}</div>
+      </div>
+      <figcaption><b>${t.id}. ${t.name}</b> · ${t.goodFor}<br>${t.style}</figcaption>
+    </figure>`;
+  }).join("");
+</script>
+</body>
+</html>

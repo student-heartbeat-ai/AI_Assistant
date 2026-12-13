@@ -1,0 +1,30 @@
+create table if not exists users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email)),
+  name text not null,
+  password_hash text not null,
+  role text not null,
+  active boolean not null default true,
+  must_change_password boolean not null default true,
+  created_at timestamptz not null default now(),
+  created_by uuid references users(id)
+);
+
+-- There can only ever be one master.
+create unique index if not exists users_one_master on users (role) where role = 'master';
+
+create table if not exists sessions (
+  token_hash text primary key,
+  user_id uuid not null references users(id) on delete cascade,
+  expires_at timestamptz not null
+);
+create index if not exists sessions_user on sessions (user_id);
+
+create table if not exists login_attempts (
+  id bigint generated always as identity primary key,
+  email text not null,
+  ip text not null,
+  success boolean not null default false,
+  at timestamptz not null default now()
+);
+create index if not exists login_attempts_recent on login_attempts (email, at);

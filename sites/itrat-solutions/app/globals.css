@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Colours from templates/Home page@1x (2).png: violet, pink, blue and yellow. */
+@theme inline {
+  --color-cream: #fff7ec;
+  --color-blush: #fff0b3;
+  --color-sand: #fff0b3;
+  --color-rose: #ffe1ee;
+  --color-sunshine: #ffd600;
+  --color-line: #fbe2e0;
+  --color-ink: #2b0a57;
+  --color-muted: #50396f;
+  --color-pink: #e5006d;
+  --color-berry: #b8005a;
+  --color-royal: #0047d6;
+  --color-coral: #ff3d7f;
+  --color-night: #2b0a57;
+  --color-sun: #ffe14d;
+  --color-petal: #f4a9cb;
+  --font-heading: var(--heading-face);
+  --font-sans: var(--body-face);
+  --font-arabic: var(--font-amiri);
+}
+
+/* Elements marked lang="en" keep the English fonts on a page in another language. */
+:root,
+[lang="en"] {
+  --heading-face: var(--font-cormorant);
+  --body-face: var(--font-mulish);
+}
+
+:is([lang="ur"], [lang="pa-Arab"]) {
+  --heading-face: var(--font-nastaliq);
+  --body-face: var(--font-nastaliq);
+  font-family: var(--font-nastaliq), serif;
+}
+
+/* Nastaliq (Urdu and Punjabi) needs tall lines and no spacing, capitals or slant. Anything with its
+   own lang, such as the Arabic verses, is left exactly as it was. */
+html:is([lang="ur"], [lang="pa-Arab"]) *:not([lang], [lang="en"] *) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+html:is([lang="ur"], [lang="pa-Arab"]) :is(p, li, dt, dd, a, button, label, span, figcaption):not([lang]) {
+  line-height: 2.2;
+}
+
+html:is([lang="ur"], [lang="pa-Arab"]) :is(h1, h2, h3, h1 em, h2 em):not([lang]) {
+  line-height: 1.9;
+}
+
+/* The violet top section with soft patches of pink, teal and gold. */
+.hero-glow {
+  background:
+    radial-gradient(circle at 5% 18%, #bc29a1, transparent 19rem),
+    radial-gradient(circle at 84% 8%, #3072b7, transparent 18rem),
+    radial-gradient(circle at 4% 94%, #bb7b5d, transparent 15rem),
+    radial-gradient(circle at 96% 94%, #7e20d8, transparent 20rem),
+    radial-gradient(circle at 50% 50%, #c02a9e, transparent 32rem),
+    #6a11cb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+section {
+  scroll-margin-top: 1rem;
+}
