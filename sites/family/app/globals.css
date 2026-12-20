@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #1f1b3d;
+  --color-muted: #5f5b7a;
+  --color-cream: #fff9f0;
+  --color-sun: #ffc23d;
+  --color-coral: #ff6b5b;
+  --color-sky: #5b8cff;
+  --color-teal: #2ec4b6;
+  --color-grape: #9b6bff;
+  --color-pink: #ff8fc7;
+  --color-sun-soft: #fff6de;
+  --color-coral-soft: #ffefed;
+  --color-sky-soft: #eef2ff;
+  --color-teal-soft: #e8f9f6;
+  --color-grape-soft: #f4edff;
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Outlined card with the hard offset shadow from the mockup */
+@utility card {
+  border: 2px solid var(--color-ink);
+  border-radius: 1.5rem;
+  box-shadow: 4px 5px 0 var(--color-ink);
+  padding: 1.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 2px;
+}
