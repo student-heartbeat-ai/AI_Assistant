@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F4EC;
+  --foreground: #1F2A1F;
+
+  /* Brand palette (see web/WEB_APP_PLAN.md / the homepage design concept).
+     Named distinctly from the --color-* tokens below: Tailwind's `@theme
+     inline` block maps a token to a CSS variable of the SAME name being
+     self-referential silently resolves to nothing, so the raw values live
+     here under a `--brand-*` prefix and get exposed to Tailwind under their
+     real `--color-*` names in the @theme block. */
+  --brand-paper: #F7F4EC;
+  --brand-ink: #1F2A1F;
+  --brand-ink-soft: #4A5A4A;
+  --brand-forest: #2D4A34;
+  --brand-forest-deep: #1E3325;
+  --brand-moss: #6B8268;
+  --brand-moss-line: #D8DFCE;
+  --brand-clay: #B5651D;
+  --brand-clay-deep: #944F16;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans-body);
+  --font-serif: var(--font-serif-display);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--brand-paper);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-forest: var(--brand-forest);
+  --color-forest-deep: var(--brand-forest-deep);
+  --color-moss: var(--brand-moss);
+  --color-moss-line: var(--brand-moss-line);
+  --color-clay: var(--brand-clay);
+  --color-clay-deep: var(--brand-clay-deep);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-body), Arial, Helvetica, sans-serif;
 }
