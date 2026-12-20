@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand colours come from lib/restaurant.ts, set on <html> by the layout. */
+  --color-brand: var(--brand);
+  --color-brand-active: var(--brand-active);
+  --color-accent: var(--accent);
+
+  --color-page: #f8f9f5;
+  --color-ink: #101b33;
+  --color-muted: #586274;
+  --color-line: #e3e6ea;
+  --color-good: #116932;
+  --color-good-soft: #e3f6e8;
+  --color-danger: #d92d20;
+
+  /* Chart series. Checked for colour-blind separation on white. */
+  --color-series: #319d48;
+  --color-compare: #e6a700;
+
+  --font-sans: var(--font-dm-sans);
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 1px 3px rgb(16 27 51 / 0.07);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Printing a receipt shows only the receipt. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+  .receipt {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 80mm;
+    padding: 4mm;
+    box-shadow: none;
+    border: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Urdu in the voice screens: a system font that covers the script, with room for its tall letters. */
+.font-urdu {
+  font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+  line-height: 1.9;
+}
