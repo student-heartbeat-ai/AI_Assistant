@@ -6,7 +6,7 @@ import AuthShell from "../../components/auth/AuthShell";
 import { AddUserForm, PasswordForm, UserRow } from "../../components/auth/forms";
 import { getDictionary } from "@/dictionaries";
 import { signOut } from "@/lib/auth/actions";
-import { canEditSlides, canManage, MANAGES } from "@/lib/auth/roles";
+import { canEditSlides, canManage, canManageMeetings, MANAGES } from "@/lib/auth/roles";
 import { getCurrentUser } from "@/lib/auth/session";
 import { store } from "@/lib/auth/store";
 import { localize, toLang, type Lang } from "@/lib/i18n";
@@ -60,6 +60,11 @@ async function Account({ lang }: { lang: Lang }) {
               <p className="mt-3 leading-[1.8] text-muted">{t.userText}</p>
             </section>
           )}
+          <p className="mt-8">
+            <Link href={localize(lang, "/account/meetings")} className="inline-block rounded-full bg-pink px-6 py-3 font-bold text-white hover:bg-berry">
+              {canManageMeetings(user.role) ? getDictionary(lang).meetings.meetings : getDictionary(lang).meetings.mine}
+            </Link>
+          </p>
           {canEditSlides(user.role) && (
             <p className="mt-8">
               <Link href={localize(lang, "/account/slides")} className="inline-block rounded-full bg-royal px-6 py-3 font-bold text-white hover:bg-night">

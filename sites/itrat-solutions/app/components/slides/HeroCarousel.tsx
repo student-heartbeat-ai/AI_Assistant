@@ -7,13 +7,13 @@ import type { Slide } from "@/lib/slides/shared";
 const EVERY_MS = 8000;
 
 type Props = {
-  /** The page's own heading and introduction: always the first slide. */
-  first: React.ReactNode;
+  /** The page's own heading and introduction: always the last slide. */
+  welcome: React.ReactNode;
   slides: (Slide & { tag?: string; dir?: "ltr" | "rtl" })[];
   t: Dictionary["slides"]["carousel"];
 };
 
-export default function HeroCarousel({ first, slides, t }: Props) {
+export default function HeroCarousel({ welcome, slides, t }: Props) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -31,7 +31,7 @@ export default function HeroCarousel({ first, slides, t }: Props) {
     return () => clearTimeout(timer);
   }, [active, count, playing, paused, hovered, focused]);
 
-  if (count === 1) return <>{first}</>;
+  if (count === 1) return <>{welcome}</>;
 
   // Leaving a slide removes its video player, which stops the sound.
   const go = (to: number) => {
@@ -52,15 +52,15 @@ export default function HeroCarousel({ first, slides, t }: Props) {
     >
       {/* Slides share one cell, so the height does not jump between them. */}
       <div className="grid items-center">
-        {[null, ...slides].map((slide, i) => (
+        {[...slides, null].map((slide, i) => (
           <div
-            key={slide?.id ?? "first"}
+            key={slide?.id ?? "welcome"}
             inert={i !== active}
             aria-hidden={i !== active}
             className={`[grid-area:1/1] min-w-0 transition-opacity duration-700 motion-reduce:transition-none ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`}
           >
             {!slide ? (
-              first
+              welcome
             ) : slide.kind === "text" ? (
               <div lang={slide.tag} dir={slide.dir ?? "auto"}>
                 <h2 className="break-words font-heading text-4xl font-medium leading-[1.15] text-sun sm:text-[44px]">{slide.heading}</h2>

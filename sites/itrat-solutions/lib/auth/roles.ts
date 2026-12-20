@@ -17,3 +17,6 @@ export const canManage = (actor: Role, target: Role) => MANAGES[actor].includes(
 
 /** Who may add and change the home page carousel. */
 export const canEditSlides = (role: Role) => role === "master" || role === "admin";
+
+/** Who may create, change, start and cancel meetings, and see all of them. */
+export const canManageMeetings = (role: Role) => role === "master" || role === "admin";

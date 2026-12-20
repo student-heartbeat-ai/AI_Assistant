@@ -21,7 +21,8 @@ async function main() {
   try {
     await client.query(readFileSync(new URL("../lib/auth/schema.sql", import.meta.url), "utf8"));
     await client.query(readFileSync(new URL("../lib/slides/schema.sql", import.meta.url), "utf8"));
-    console.log("Tables are ready: users, sessions, login_attempts, home_slides");
+    await client.query(readFileSync(new URL("../lib/meetings/schema.sql", import.meta.url), "utf8"));
+    console.log("Tables are ready: users, sessions, login_attempts, home_slides, meetings, meeting_members, meeting_join_attempts");
 
     const master = (await client.query("select id from users where role = 'master'")).rows[0];
     if (!master) {

@@ -96,7 +96,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <HeroCarousel
                   t={t.slides.carousel}
                   slides={slides}
-                  first={
+                  welcome={
                     <>
                     <h1 className="font-heading text-4xl font-medium leading-[1.1] sm:text-[52px]">
                       {t.hero.headline1}

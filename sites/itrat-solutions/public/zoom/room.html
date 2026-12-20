@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Meeting | Itrat Solutions</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #fff7ec; color: #2b0a57; }
+      #status { max-width: 420px; margin: 20vh auto 0; padding: 0 20px; text-align: center; font-weight: 700; line-height: 1.8; }
+      #status a { display: inline-block; margin-top: 16px; color: #0047d6; }
+    </style>
+  </head>
+  <body>
+    <div id="status" role="status"></div>
+    <!-- Zoom's meeting screen needs React 18, so it runs apart from the site's own pages. -->
+    <script src="/zoom/room.js"></script>
+  </body>
+</html>
